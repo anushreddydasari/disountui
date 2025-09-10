@@ -42,10 +42,10 @@
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minutesEl.textContent = String(minutes).padStart(2, '0');
-    secondsEl.textContent = String(seconds).padStart(2, '0');
+    setValue(daysEl, days);
+    setValue(hoursEl, hours);
+    setValue(minutesEl, minutes);
+    setValue(secondsEl, seconds);
   }
 
   update();
@@ -53,5 +53,32 @@
 })();
 
 // No JS needed for CTA; anchor navigates directly
+
+function setValue(el, value) {
+  const next = String(value).padStart(2, '0');
+  if (el.textContent !== next) {
+    el.textContent = next;
+    el.classList.remove('tick');
+    // force reflow to restart animation
+    void el.offsetWidth; 
+    el.classList.add('tick');
+  }
+}
+
+// Back to Top behavior
+(function backToTop() {
+  const btn = document.getElementById('toTop');
+  if (!btn) return;
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 200) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
 
 
